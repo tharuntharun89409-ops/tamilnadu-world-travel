@@ -1,0 +1,122 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2")
+    format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces[SOFT,WONK,opsz,wght].woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* TravelTamil - Vibrant warm travel theme */
+    --background: 0.98 0.005 80;
+    --foreground: 0.18 0.03 260;
+
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.03 260;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.03 260;
+
+    /* Saffron orange - Tamil Nadu primary */
+    --primary: 0.68 0.17 55;
+    --primary-foreground: 1 0 0;
+
+    /* Teal secondary for international */
+    --secondary: 0.94 0.015 220;
+    --secondary-foreground: 0.25 0.05 220;
+
+    --muted: 0.94 0.01 80;
+    --muted-foreground: 0.55 0.02 260;
+
+    /* Deep teal accent */
+    --accent: 0.55 0.12 200;
+    --accent-foreground: 1 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 1 0 0;
+
+    --border: 0.88 0.02 80;
+    --input: 0.88 0.02 80;
+    --ring: 0.68 0.17 55;
+
+    --radius: 0.75rem;
+
+    --chart-1: 0.68 0.17 55;
+    --chart-2: 0.55 0.12 200;
+    --chart-3: 0.65 0.15 330;
+    --chart-4: 0.6 0.14 145;
+    --chart-5: 0.72 0.16 90;
+
+    --sidebar: 0.98 0.005 80;
+    --sidebar-foreground: 0.18 0.03 260;
+    --sidebar-primary: 0.68 0.17 55;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.94 0.015 220;
+    --sidebar-accent-foreground: 0.25 0.05 220;
+    --sidebar-border: 0.88 0.02 80;
+    --sidebar-ring: 0.68 0.17 55;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+/* Tamil Nadu hero gradient */
+.tamil-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.55 0.18 55) 0%,
+    oklch(0.68 0.17 70) 40%,
+    oklch(0.72 0.15 40) 100%
+  );
+}
+
+/* World destinations gradient */
+.world-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.25 0.05 240) 0%,
+    oklch(0.35 0.08 210) 50%,
+    oklch(0.3 0.1 270) 100%
+  );
+}
+
+/* Card hover effect */
+.destination-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.destination-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Payment method card */
+.payment-card {
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+.payment-card:hover {
+  border-color: oklch(0.68 0.17 55);
+}
+.payment-card.selected {
+  border-color: oklch(0.68 0.17 55);
+  background: oklch(0.97 0.02 55);
+}
